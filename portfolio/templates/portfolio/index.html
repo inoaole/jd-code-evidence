@@ -1,0 +1,72 @@
+{% load static %}
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Code RAG">
+  <title>Code RAG</title>
+  <link rel="stylesheet" href="{% static 'portfolio/app.css' %}?v=20260716.1">
+  <script defer src="{% static 'portfolio/app_state.js' %}?v=20260716.1"></script>
+  <script defer src="{% static 'portfolio/app.js' %}?v=20260716.1"></script>
+</head>
+<body>
+  <form id="csrf-form" hidden>{% csrf_token %}</form>
+  <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+  <main class="workspace" data-testid="portfolio-workspace" data-mobile-panel-active="chat">
+    <header class="app-header">
+      <div class="brand">
+        <h1>Code RAG</h1>
+        <p>GitHub repository evidence chat</p>
+      </div>
+      <p id="active-repository" class="repository-badge">저장소 연결 전</p>
+      <p id="service-status" class="service-status">github ○ &nbsp; chroma ○ &nbsp; solar ○</p>
+    </header>
+
+    <section class="conversation panel" data-testid="conversation-panel" data-panel="chat">
+      <div id="transcript" class="transcript" aria-live="polite" aria-label="챗봇 대화"></div>
+      <form id="message-form" class="composer">
+        <label class="sr-only" for="message-input">GitHub 저장소 URL 또는 코드 질문</label>
+        <textarea id="message-input"
+          name="message"
+          maxlength="20000"
+          rows="1"
+          placeholder="GitHub 저장소 URL 또는 코드 질문을 입력하세요"
+          required
+          disabled
+        ></textarea>
+        <button type="submit" disabled>Send</button>
+      </form>
+    </section>
+
+    <aside class="evidence panel mobile-inactive" data-testid="evidence-panel" data-panel="evidence">
+      <header class="evidence-heading">
+        <div>
+          <h2>Evidence</h2>
+          <p class="mono-muted">현재 응답에서 검색한 코드</p>
+        </div>
+        <span id="evidence-count" class="mono-muted">Top 0</span>
+      </header>
+      <div id="evidence-list" class="evidence-list">
+        <p class="empty-state">코드 질문이나 JD 분석의 근거가 여기에 표시됩니다.</p>
+      </div>
+    </aside>
+
+    <nav class="mobile-tabs" aria-label="모바일 화면">
+      <button class="mobile-tab active" type="button" data-mobile-panel="chat" aria-pressed="true">
+        <span class="mobile-tab-icon" aria-hidden="true">◌</span>
+        <span>Chat</span>
+      </button>
+      <button class="mobile-tab" type="button" data-mobile-panel="evidence" aria-pressed="false">
+        <span class="mobile-tab-icon" aria-hidden="true">▤</span>
+        <span>Evidence</span>
+        <span id="mobile-evidence-count" class="mobile-tab-count" aria-label="검색 근거 0개">0</span>
+      </button>
+    </nav>
+  </main>
+</body>
+</html>

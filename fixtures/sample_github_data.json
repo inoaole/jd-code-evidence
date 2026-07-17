@@ -1,0 +1,37 @@
+[
+  {
+    "ref": {
+      "owner": "synthetic",
+      "name": "portfolio-sample",
+      "full_name": "synthetic/portfolio-sample",
+      "html_url": "https://example.invalid/synthetic/portfolio-sample"
+    },
+    "description": "수업 복구용 합성 fixture — Django 팀 프로젝트 포트폴리오 샘플",
+    "default_branch": "main",
+    "private": false,
+    "commit_sha": "fixture-commit-001",
+    "tree_sha": "fixture-tree-001",
+    "truncated": false,
+    "topics": ["synthetic-fixture", "django", "team-project", "rest-api"],
+    "updated_at": "2026-07-01T00:00:00Z",
+    "fork": false,
+    "languages": {"Python": 80, "JavaScript": 20},
+    "source_files": [
+      {
+        "path": "README.md",
+        "sha": "fixture-blob-readme",
+        "content": "# Portfolio Sample\n\nDjango와 JavaScript로 팀 프로젝트를 개발했습니다. REST API 설계와 리뷰 기능을 담당했고 팀원과 GitHub Issue로 협업했습니다.\n"
+      },
+      {
+        "path": "src/reviews.py",
+        "sha": "fixture-blob-reviews",
+        "content": "from django.db import models\n\n\nclass Review(models.Model):\n    author = models.CharField(max_length=80)\n    body = models.TextField()\n\n    def summary(self):\n        return self.body[:120]\n"
+      },
+      {
+        "path": "src/api.py",
+        "sha": "fixture-blob-api",
+        "content": "from django.http import JsonResponse\n\n\ndef review_detail(request, review_id):\n    return JsonResponse({\"review_id\": review_id, \"status\": \"ready\"})\n"
+      }
+    ]
+  }
+]
