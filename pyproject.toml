@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=75"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,8 @@ name = "piro-portfolio-rag-workshop"
 version = "1.0.0"
 description = "Django workshop for a GitHub portfolio RAG chatbot"
 requires-python = ">=3.11,<3.14"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
   "Django==5.2.16",
   "chromadb==1.5.9",
