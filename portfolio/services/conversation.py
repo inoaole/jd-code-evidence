@@ -126,22 +126,24 @@ def _valid_active_identity(value: object) -> bool:
     )
 
 
+def _valid_pending(value: object) -> bool:
+    return (
+        isinstance(value, dict)
+        and set(value) == {"url", "repository", "commit_sha", "private", "expected_active"}
+        and all(
+            isinstance(value[field], str) and bool(value[field])
+            for field in ("url", "repository", "commit_sha")
+        )
+        and isinstance(value["private"], bool)
+        and _valid_active_identity(value["expected_active"])
+    )
+
+
 def _pending_identity_matches(
     pending: dict[Any, Any],
     expected: dict[str, Any],
 ) -> bool:
-    if set(pending) != set(expected):
-        return False
-    if not all(
-        isinstance(pending[field], str) and bool(pending[field])
-        for field in ("url", "repository", "commit_sha")
-    ):
-        return False
-    if not isinstance(pending["private"], bool):
-        return False
-    if not _valid_active_identity(pending["expected_active"]):
-        return False
-    return all(pending[field] == expected[field] for field in expected)
+    return _valid_pending(pending) and all(pending[field] == expected[field] for field in expected)
 
 
 class ConversationService:
@@ -243,6 +245,78 @@ class ConversationService:
 
         reply = self._answer_code_question(active, normalized_message, history)
         session["conversation_state"] = _READY
+        return reply
+
+    @staticmethod
+    def session_reply(
+        session: MutableMapping[str, Any],
+        active: ActiveRepository | None,
+    ) -> ConversationReply:
+        """Rebuild the reply for a page reload from the saved session state."""
+        state = session.get("conversation_state")
+        pending = session.get(_PENDING_KEY)
+        expected_active = _active_identity(active)
+        pending_is_valid = _valid_pending(pending) and pending["expected_active"] == expected_active
+
+        if state == _WAITING_FOR_REPLACE and pending_is_valid and pending["private"] is False:
+            replacement = (
+                f"현재 {active.repository} 저장소를 {pending['repository']} 저장소로 교체할지 "
+                if active
+                else f"{pending['repository']} 저장소로 교체할지 "
+            )
+            reply = ConversationReply(
+                kind=ConversationKind.CONFIRM_REPLACE,
+                assistant_message=f"{replacement}선택해주세요.",
+                actions=_actions(("confirm_replace", "교체하기"), ("cancel", "취소")),
+                active_repository=active,
+            )
+        elif state == _WAITING_FOR_PRIVATE and pending_is_valid and pending["private"] is True:
+            if active and active.repository == pending["repository"]:
+                replacement = f"{active.repository} 저장소의 최신 코드로 갱신합니다. "
+            elif active:
+                replacement = f"현재 {active.repository} 저장소를 {pending['repository']} 저장소로 교체합니다. "
+            else:
+                replacement = ""
+            reply = ConversationReply(
+                kind=ConversationKind.CONFIRM_PRIVATE,
+                assistant_message=(
+                    f"{replacement}{pending['repository']} 저장소는 비공개 저장소입니다. "
+                    "코드 Chunk가 Upstage API로 전송됩니다. GitHub Token은 전송되지 않습니다. "
+                    "계속할지 선택해주세요."
+                ),
+                actions=_actions(("confirm_private", "계속하기"), ("cancel", "취소")),
+                active_repository=active,
+            )
+        elif state == _WAITING_FOR_JD and active is not None:
+            reply = ConversationReply(
+                kind=ConversationKind.REQUEST_JD,
+                assistant_message="채용 공고 내용을 붙여넣어 주세요.",
+                active_repository=active,
+            )
+        elif active is not None:
+            state = _READY
+            session.pop(_PENDING_KEY, None)
+            reply = ConversationReply(
+                kind=ConversationKind.MESSAGE,
+                assistant_message=(
+                    f"{active.repository} 저장소가 준비되어 있어요. "
+                    "코드에 관해 질문하거나 JD 코드 근거 적합도를 분석할 수 있습니다."
+                ),
+                actions=_actions(("start_jd", "JD 적합도 분석")),
+                active_repository=active,
+            )
+        else:
+            state = _WAITING_FOR_REPOSITORY
+            session.pop(_PENDING_KEY, None)
+            reply = ConversationReply(
+                kind=ConversationKind.MESSAGE,
+                assistant_message=(
+                    "안녕하세요! 분석하고 싶은 GitHub 저장소 URL을 보내주세요. "
+                    "형식: https://github.com/owner/repository"
+                ),
+            )
+
+        session["conversation_state"] = state
         return reply
 
     def _answer_code_question(

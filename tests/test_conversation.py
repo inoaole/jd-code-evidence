@@ -619,11 +619,61 @@ def test_message_form_rejects_message_combined_with_action(action):
 
 def test_message_form_rejects_unknown_action_and_non_list_history():
     unknown = MessageForm({"message": "", "action": "delete_repository"})
-    bad_history = MessageForm(
-        {"message": "질문", "action": "", "history": '{"role":"user"}'}
-    )
+    bad_history = MessageForm({"message": "질문", "action": "", "history": '{"role":"user"}'})
 
     assert not unknown.is_valid()
     assert "action" in unknown.errors
     assert not bad_history.is_valid()
     assert "history" in bad_history.errors
+
+
+def pending(repository: str, *, private: bool, expected_active: dict | None) -> dict:
+    return {
+        "url": f"https://github.com/{repository}",
+        "repository": repository,
+        "commit_sha": "commit-b",
+        "private": private,
+        "expected_active": expected_active,
+    }
+
+
+def test_session_reply_restores_pending_replace_confirmation():
+    saved = pending(
+        "owner/next",
+        private=False,
+        expected_active={"repository": "owner/repo", "commit_sha": "commit-a"},
+    )
+    session = {
+        "conversation_state": "waiting_for_replace_confirmation",
+        "pending_repository": saved,
+    }
+
+    reply = ConversationService.session_reply(session, active())
+
+    assert reply.kind == ConversationKind.CONFIRM_REPLACE
+    assert (
+        reply.assistant_message
+        == "현재 owner/repo 저장소를 owner/next 저장소로 교체할지 선택해주세요."
+    )
+    assert [action.value for action in reply.actions] == ["confirm_replace", "cancel"]
+    assert session == {
+        "conversation_state": "waiting_for_replace_confirmation",
+        "pending_repository": saved,
+    }
+
+
+def test_session_reply_drops_pending_saved_against_another_active_repository():
+    session = {
+        "conversation_state": "waiting_for_private_confirmation",
+        "pending_repository": pending(
+            "owner/private-repo",
+            private=True,
+            expected_active={"repository": "owner/repo", "commit_sha": "old-commit"},
+        ),
+    }
+
+    reply = ConversationService.session_reply(session, active())
+
+    assert reply.kind == ConversationKind.MESSAGE
+    assert [action.value for action in reply.actions] == ["start_jd"]
+    assert session == {"conversation_state": "ready"}
