@@ -6,15 +6,15 @@ from django.shortcuts import render
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST
 
-from portfolio.errors import WorkshopError, WorkshopStepIncomplete
-from portfolio.forms import MessageForm  # noqa: F401
+from portfolio.errors import WorkshopError
+from portfolio.forms import MessageForm
 from portfolio.services.conversation import (
     ConversationAction,
     ConversationKind,
     ConversationReply,
 )
 from portfolio.services.factory import (
-    get_conversation_service,  # noqa: F401
+    get_conversation_service,
     get_settings,
     get_vector_store,
 )
@@ -203,4 +203,13 @@ def session_view(request: HttpRequest) -> JsonResponse:
 @require_POST
 @safe_endpoint
 def messages(request: HttpRequest) -> JsonResponse:
-    raise WorkshopStepIncomplete("Step 1: 브라우저 메시지를 서버로 전달")
+    form = MessageForm(request.POST)
+    if not form.is_valid():
+        return _invalid(form)
+    reply = get_conversation_service().handle(
+        request.session,
+        message=form.cleaned_data["message"],
+        action=form.cleaned_data["action"],
+        history=form.cleaned_data["history"],
+    )
+    return JsonResponse({"ok": True, **reply.model_dump(mode="json")})

@@ -50,10 +50,10 @@ def _is_checkpoint(node: ast.FunctionDef) -> bool:
     )
 
 
-def test_six_chatbot_teaching_bodies_are_starter_checkpoints():
+def test_solution_fills_all_six_teaching_bodies():
     teaching = list(_function_nodes(TEACHING_FUNCTIONS))
     provided = list(_function_nodes(PROVIDED_FUNCTIONS))
 
     assert len(teaching) == 6
-    assert all(_is_checkpoint(node) for _, node in teaching)
+    assert all(not _is_checkpoint(node) for _, node in teaching)
     assert all(not _is_checkpoint(node) for _, node in provided)

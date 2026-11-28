@@ -13,7 +13,7 @@ from portfolio.domain import (
     JDAnalysis,
     RetrievedChunk,
 )
-from portfolio.errors import WorkshopError, WorkshopStepIncomplete
+from portfolio.errors import WorkshopError
 from portfolio.services.jd_analyzer import analyze_jd
 from portfolio.services.rag import ChatModel, answer_with_context  # noqa: F401
 from portfolio.services.repository_index import (
@@ -253,7 +253,22 @@ class ConversationService:
         message: str,
         history: Sequence[ChatTurn],
     ) -> ConversationReply:
-        raise WorkshopStepIncomplete("Step 2: 질문을 검색과 RAG 답변에 연결")
+        chunks = self.vector_store.search(
+            message,
+            k=6,
+            min_relevance=0.35,
+            expected_active=_active_expectation(active),
+        )
+        result = answer_with_context(self.chat_model, message, chunks, history=history)
+        return ConversationReply(
+            kind=ConversationKind.CODE_ANSWER,
+            assistant_message=result.answer,
+            actions=_actions(("start_jd", "JD 적합도 분석")),
+            active_repository=active,
+            answer=result.answer,
+            citations=result.citations,
+            retrieved=result.retrieved,
+        )
 
     @staticmethod
     def _validate_action(
