@@ -1,0 +1,1213 @@
+{
+  "date": "2026-11-28",
+  "corpus_commit": "b04502168bbc7e6efdd2e22d07c06b9de65c3a52",
+  "embedding_model": "solar-embedding-1-large",
+  "files": 73,
+  "chunks": 455,
+  "chunks_excluded_files": 0,
+  "k": 6,
+  "answerable": 24,
+  "unanswerable": 6,
+  "file_recall_at_k": 20,
+  "line_hit_at_k": 18,
+  "file_misses": [
+    "a01",
+    "a03",
+    "a10",
+    "a19"
+  ],
+  "line_misses": [
+    "a01",
+    "a03",
+    "a10",
+    "a11",
+    "a14",
+    "a19"
+  ],
+  "sweep": [
+    {
+      "threshold": 0.2,
+      "answerable_hit": 18,
+      "answerable_refused": 0,
+      "unanswerable_refused": 0
+    },
+    {
+      "threshold": 0.25,
+      "answerable_hit": 18,
+      "answerable_refused": 0,
+      "unanswerable_refused": 0
+    },
+    {
+      "threshold": 0.3,
+      "answerable_hit": 15,
+      "answerable_refused": 2,
+      "unanswerable_refused": 4
+    },
+    {
+      "threshold": 0.35,
+      "answerable_hit": 12,
+      "answerable_refused": 6,
+      "unanswerable_refused": 6
+    },
+    {
+      "threshold": 0.4,
+      "answerable_hit": 7,
+      "answerable_refused": 11,
+      "unanswerable_refused": 6
+    },
+    {
+      "threshold": 0.45,
+      "answerable_hit": 3,
+      "answerable_refused": 21,
+      "unanswerable_refused": 6
+    },
+    {
+      "threshold": 0.5,
+      "answerable_hit": 1,
+      "answerable_refused": 23,
+      "unanswerable_refused": 6
+    }
+  ],
+  "retrievals": {
+    "a01": [
+      {
+        "path": "README.md",
+        "start_line": 40,
+        "end_line": 76,
+        "relevance": 0.3967
+      },
+      {
+        "path": "portfolio/services/conversation.py",
+        "start_line": 246,
+        "end_line": 271,
+        "relevance": 0.3622
+      },
+      {
+        "path": "portfolio/templates/portfolio/index.html",
+        "start_line": 31,
+        "end_line": 53,
+        "relevance": 0.3573
+      },
+      {
+        "path": "tests/test_conversation.py",
+        "start_line": 527,
+        "end_line": 544,
+        "relevance": 0.3529
+      },
+      {
+        "path": "tests/test_step6_answer.py",
+        "start_line": 19,
+        "end_line": 43,
+        "relevance": 0.3514
+      },
+      {
+        "path": "README.md",
+        "start_line": 1,
+        "end_line": 13,
+        "relevance": 0.3479
+      }
+    ],
+    "a02": [
+      {
+        "path": "portfolio/static/portfolio/app_state.js",
+        "start_line": 160,
+        "end_line": 187,
+        "relevance": 0.3388
+      },
+      {
+        "path": "tests/test_step5_citations.py",
+        "start_line": 1,
+        "end_line": 29,
+        "relevance": 0.3379
+      },
+      {
+        "path": "portfolio/static/portfolio/app.js",
+        "start_line": 113,
+        "end_line": 148,
+        "relevance": 0.31
+      },
+      {
+        "path": "tests/test_code_documents.py",
+        "start_line": 61,
+        "end_line": 85,
+        "relevance": 0.3042
+      },
+      {
+        "path": "tests/test_code_documents.py",
+        "start_line": 88,
+        "end_line": 117,
+        "relevance": 0.3032
+      },
+      {
+        "path": "portfolio/services/rag.py",
+        "start_line": 39,
+        "end_line": 63,
+        "relevance": 0.2998
+      }
+    ],
+    "a03": [
+      {
+        "path": "README.md",
+        "start_line": 40,
+        "end_line": 76,
+        "relevance": 0.3916
+      },
+      {
+        "path": "README.md",
+        "start_line": 107,
+        "end_line": 127,
+        "relevance": 0.335
+      },
+      {
+        "path": "README.md",
+        "start_line": 17,
+        "end_line": 19,
+        "relevance": 0.3132
+      },
+      {
+        "path": "README.md",
+        "start_line": 80,
+        "end_line": 104,
+        "relevance": 0.3118
+      },
+      {
+        "path": "tests/test_workshop_check.py",
+        "start_line": 318,
+        "end_line": 327,
+        "relevance": 0.3115
+      },
+      {
+        "path": "README.md",
+        "start_line": 227,
+        "end_line": 266,
+        "relevance": 0.3012
+      }
+    ],
+    "a04": [
+      {
+        "path": "tests/test_step3_context.py",
+        "start_line": 1,
+        "end_line": 23,
+        "relevance": 0.4097
+      },
+      {
+        "path": "portfolio/services/rag.py",
+        "start_line": 11,
+        "end_line": 36,
+        "relevance": 0.3894
+      },
+      {
+        "path": "portfolio/templates/portfolio/index.html",
+        "start_line": 1,
+        "end_line": 15,
+        "relevance": 0.3643
+      },
+      {
+        "path": "portfolio/prompts.py",
+        "start_line": 1,
+        "end_line": 21,
+        "relevance": 0.363
+      },
+      {
+        "path": "README.md",
+        "start_line": 107,
+        "end_line": 127,
+        "relevance": 0.3624
+      },
+      {
+        "path": "tests/test_student_scope.py",
+        "start_line": 1,
+        "end_line": 25,
+        "relevance": 0.3623
+      }
+    ],
+    "a05": [
+      {
+        "path": "tests/test_step4_prompt.py",
+        "start_line": 1,
+        "end_line": 30,
+        "relevance": 0.4355
+      },
+      {
+        "path": "portfolio/services/rag.py",
+        "start_line": 66,
+        "end_line": 99,
+        "relevance": 0.3498
+      },
+      {
+        "path": "README.md",
+        "start_line": 40,
+        "end_line": 76,
+        "relevance": 0.3366
+      },
+      {
+        "path": "README.md",
+        "start_line": 227,
+        "end_line": 266,
+        "relevance": 0.3182
+      },
+      {
+        "path": "portfolio/services/jd_analyzer.py",
+        "start_line": 69,
+        "end_line": 93,
+        "relevance": 0.3096
+      },
+      {
+        "path": "tests/test_browser_state.py",
+        "start_line": 167,
+        "end_line": 196,
+        "relevance": 0.3061
+      }
+    ],
+    "a06": [
+      {
+        "path": "portfolio/services/code_documents.py",
+        "start_line": 63,
+        "end_line": 89,
+        "relevance": 0.3465
+      },
+      {
+        "path": "tests/test_step3_context.py",
+        "start_line": 26,
+        "end_line": 35,
+        "relevance": 0.3295
+      },
+      {
+        "path": "tests/test_code_documents.py",
+        "start_line": 61,
+        "end_line": 85,
+        "relevance": 0.3259
+      },
+      {
+        "path": "portfolio/static/portfolio/app_state.js",
+        "start_line": 189,
+        "end_line": 215,
+        "relevance": 0.3036
+      },
+      {
+        "path": "tests/test_code_documents.py",
+        "start_line": 50,
+        "end_line": 59,
+        "relevance": 0.3032
+      },
+      {
+        "path": "tests/test_step2_vector_store.py",
+        "start_line": 514,
+        "end_line": 527,
+        "relevance": 0.3022
+      }
+    ],
+    "a07": [
+      {
+        "path": "tests/test_code_documents.py",
+        "start_line": 50,
+        "end_line": 59,
+        "relevance": 0.2842
+      },
+      {
+        "path": "portfolio/services/code_documents.py",
+        "start_line": 92,
+        "end_line": 115,
+        "relevance": 0.2834
+      },
+      {
+        "path": "portfolio/services/code_documents.py",
+        "start_line": 48,
+        "end_line": 61,
+        "relevance": 0.2638
+      },
+      {
+        "path": "tests/test_code_documents.py",
+        "start_line": 120,
+        "end_line": 142,
+        "relevance": 0.2637
+      },
+      {
+        "path": "portfolio/services/code_documents.py",
+        "start_line": 26,
+        "end_line": 45,
+        "relevance": 0.2564
+      },
+      {
+        "path": "README.md",
+        "start_line": 40,
+        "end_line": 76,
+        "relevance": 0.2538
+      }
+    ],
+    "a08": [
+      {
+        "path": "portfolio/services/code_documents.py",
+        "start_line": 92,
+        "end_line": 115,
+        "relevance": 0.3982
+      },
+      {
+        "path": "tests/test_repository_index.py",
+        "start_line": 190,
+        "end_line": 218,
+        "relevance": 0.3577
+      },
+      {
+        "path": "tests/test_repository_index.py",
+        "start_line": 221,
+        "end_line": 252,
+        "relevance": 0.3542
+      },
+      {
+        "path": "tests/test_repository_index.py",
+        "start_line": 95,
+        "end_line": 123,
+        "relevance": 0.3531
+      },
+      {
+        "path": "portfolio/static/portfolio/app.js",
+        "start_line": 230,
+        "end_line": 256,
+        "relevance": 0.3528
+      },
+      {
+        "path": "tests/test_ui_contract.py",
+        "start_line": 132,
+        "end_line": 152,
+        "relevance": 0.3487
+      }
+    ],
+    "a09": [
+      {
+        "path": "portfolio/services/source_policy.py",
+        "start_line": 121,
+        "end_line": 155,
+        "relevance": 0.432
+      },
+      {
+        "path": "tests/test_source_policy.py",
+        "start_line": 184,
+        "end_line": 221,
+        "relevance": 0.4028
+      },
+      {
+        "path": "tests/test_repository_index.py",
+        "start_line": 95,
+        "end_line": 123,
+        "relevance": 0.4015
+      },
+      {
+        "path": "tests/test_domain.py",
+        "start_line": 54,
+        "end_line": 61,
+        "relevance": 0.3931
+      },
+      {
+        "path": "portfolio/services/repository_index.py",
+        "start_line": 66,
+        "end_line": 91,
+        "relevance": 0.3815
+      },
+      {
+        "path": "portfolio/services/github_client.py",
+        "start_line": 347,
+        "end_line": 369,
+        "relevance": 0.3708
+      }
+    ],
+    "a10": [
+      {
+        "path": "README.md",
+        "start_line": 359,
+        "end_line": 367,
+        "relevance": 0.4173
+      },
+      {
+        "path": "config/settings.py",
+        "start_line": 1,
+        "end_line": 16,
+        "relevance": 0.3954
+      },
+      {
+        "path": "tests/test_secret_documentation.py",
+        "start_line": 1,
+        "end_line": 11,
+        "relevance": 0.3949
+      },
+      {
+        "path": "tests/test_bootstrap.py",
+        "start_line": 162,
+        "end_line": 193,
+        "relevance": 0.3936
+      },
+      {
+        "path": "config/secret_key.py",
+        "start_line": 99,
+        "end_line": 114,
+        "relevance": 0.3904
+      },
+      {
+        "path": "tests/test_bootstrap.py",
+        "start_line": 118,
+        "end_line": 149,
+        "relevance": 0.3801
+      }
+    ],
+    "a11": [
+      {
+        "path": "tests/test_source_policy.py",
+        "start_line": 167,
+        "end_line": 181,
+        "relevance": 0.319
+      },
+      {
+        "path": "portfolio/services/source_policy.py",
+        "start_line": 121,
+        "end_line": 155,
+        "relevance": 0.3043
+      },
+      {
+        "path": "tests/test_source_policy.py",
+        "start_line": 25,
+        "end_line": 78,
+        "relevance": 0.274
+      },
+      {
+        "path": "tests/test_browser_state.py",
+        "start_line": 86,
+        "end_line": 118,
+        "relevance": 0.2546
+      },
+      {
+        "path": "README.md",
+        "start_line": 107,
+        "end_line": 127,
+        "relevance": 0.2534
+      },
+      {
+        "path": "tests/test_source_policy.py",
+        "start_line": 184,
+        "end_line": 221,
+        "relevance": 0.2457
+      }
+    ],
+    "a12": [
+      {
+        "path": "portfolio/services/model_errors.py",
+        "start_line": 1,
+        "end_line": 35,
+        "relevance": 0.4286
+      },
+      {
+        "path": "tests/test_upstage_errors.py",
+        "start_line": 41,
+        "end_line": 53,
+        "relevance": 0.4239
+      },
+      {
+        "path": "tests/test_workshop_check.py",
+        "start_line": 231,
+        "end_line": 260,
+        "relevance": 0.4193
+      },
+      {
+        "path": "tests/test_upstage_errors.py",
+        "start_line": 16,
+        "end_line": 38,
+        "relevance": 0.4041
+      },
+      {
+        "path": "portfolio/services/factory.py",
+        "start_line": 1,
+        "end_line": 25,
+        "relevance": 0.3629
+      },
+      {
+        "path": "portfolio/management/commands/workshop_check.py",
+        "start_line": 32,
+        "end_line": 34,
+        "relevance": 0.3563
+      }
+    ],
+    "a13": [
+      {
+        "path": "tests/test_step2_vector_store.py",
+        "start_line": 474,
+        "end_line": 492,
+        "relevance": 0.4498
+      },
+      {
+        "path": "tests/test_step2_vector_store.py",
+        "start_line": 316,
+        "end_line": 338,
+        "relevance": 0.4351
+      },
+      {
+        "path": "portfolio/services/vector_store.py",
+        "start_line": 152,
+        "end_line": 170,
+        "relevance": 0.4174
+      },
+      {
+        "path": "tests/test_step2_vector_store.py",
+        "start_line": 280,
+        "end_line": 305,
+        "relevance": 0.409
+      },
+      {
+        "path": "tests/test_step2_vector_store.py",
+        "start_line": 250,
+        "end_line": 277,
+        "relevance": 0.4046
+      },
+      {
+        "path": "tests/test_step2_vector_store.py",
+        "start_line": 349,
+        "end_line": 368,
+        "relevance": 0.3975
+      }
+    ],
+    "a14": [
+      {
+        "path": "tests/test_step2_vector_store.py",
+        "start_line": 438,
+        "end_line": 455,
+        "relevance": 0.2969
+      },
+      {
+        "path": "portfolio/services/vector_store.py",
+        "start_line": 227,
+        "end_line": 256,
+        "relevance": 0.289
+      },
+      {
+        "path": "tests/test_step4_jd.py",
+        "start_line": 392,
+        "end_line": 422,
+        "relevance": 0.2824
+      },
+      {
+        "path": "portfolio/services/vector_store.py",
+        "start_line": 172,
+        "end_line": 192,
+        "relevance": 0.2661
+      },
+      {
+        "path": "tests/test_step2_vector_store.py",
+        "start_line": 110,
+        "end_line": 124,
+        "relevance": 0.265
+      },
+      {
+        "path": "tests/test_step2_vector_store.py",
+        "start_line": 92,
+        "end_line": 107,
+        "relevance": 0.2615
+      }
+    ],
+    "a15": [
+      {
+        "path": "tests/test_step2_vector_store.py",
+        "start_line": 110,
+        "end_line": 124,
+        "relevance": 0.4028
+      },
+      {
+        "path": "tests/test_source_policy.py",
+        "start_line": 25,
+        "end_line": 78,
+        "relevance": 0.3793
+      },
+      {
+        "path": "tests/test_source_policy.py",
+        "start_line": 1,
+        "end_line": 26,
+        "relevance": 0.358
+      },
+      {
+        "path": "portfolio/services/code_documents.py",
+        "start_line": 92,
+        "end_line": 115,
+        "relevance": 0.3578
+      },
+      {
+        "path": "portfolio/services/vector_store.py",
+        "start_line": 172,
+        "end_line": 192,
+        "relevance": 0.3564
+      },
+      {
+        "path": "tests/test_repository_index.py",
+        "start_line": 221,
+        "end_line": 252,
+        "relevance": 0.3536
+      }
+    ],
+    "a16": [
+      {
+        "path": "portfolio/static/portfolio/app_state.js",
+        "start_line": 160,
+        "end_line": 187,
+        "relevance": 0.4603
+      },
+      {
+        "path": "portfolio/services/repository_url.py",
+        "start_line": 11,
+        "end_line": 45,
+        "relevance": 0.4581
+      },
+      {
+        "path": "tests/test_repository_url.py",
+        "start_line": 15,
+        "end_line": 41,
+        "relevance": 0.4355
+      },
+      {
+        "path": "portfolio/services/repository_url.py",
+        "start_line": 1,
+        "end_line": 15,
+        "relevance": 0.4294
+      },
+      {
+        "path": "portfolio/static/portfolio/app.js",
+        "start_line": 113,
+        "end_line": 148,
+        "relevance": 0.4203
+      },
+      {
+        "path": "tests/test_conversation.py",
+        "start_line": 43,
+        "end_line": 66,
+        "relevance": 0.4128
+      }
+    ],
+    "a17": [
+      {
+        "path": "portfolio/services/github_client.py",
+        "start_line": 128,
+        "end_line": 152,
+        "relevance": 0.4962
+      },
+      {
+        "path": "tests/test_github_client.py",
+        "start_line": 516,
+        "end_line": 540,
+        "relevance": 0.4436
+      },
+      {
+        "path": "portfolio/services/github_client.py",
+        "start_line": 113,
+        "end_line": 126,
+        "relevance": 0.4246
+      },
+      {
+        "path": "tests/test_github_client.py",
+        "start_line": 78,
+        "end_line": 110,
+        "relevance": 0.4025
+      },
+      {
+        "path": "tests/test_github_client.py",
+        "start_line": 40,
+        "end_line": 77,
+        "relevance": 0.3725
+      },
+      {
+        "path": "tests/test_workshop_check.py",
+        "start_line": 293,
+        "end_line": 315,
+        "relevance": 0.3665
+      }
+    ],
+    "a18": [
+      {
+        "path": "tests/test_github_client.py",
+        "start_line": 347,
+        "end_line": 378,
+        "relevance": 0.4326
+      },
+      {
+        "path": "tests/test_github_client.py",
+        "start_line": 314,
+        "end_line": 346,
+        "relevance": 0.3913
+      },
+      {
+        "path": "portfolio/services/github_client.py",
+        "start_line": 218,
+        "end_line": 243,
+        "relevance": 0.3825
+      },
+      {
+        "path": "tests/test_ui_contract.py",
+        "start_line": 132,
+        "end_line": 152,
+        "relevance": 0.3665
+      },
+      {
+        "path": "portfolio/services/source_policy.py",
+        "start_line": 8,
+        "end_line": 58,
+        "relevance": 0.3332
+      },
+      {
+        "path": "config/secret_key.py",
+        "start_line": 49,
+        "end_line": 74,
+        "relevance": 0.331
+      }
+    ],
+    "a19": [
+      {
+        "path": "tests/test_step4_jd.py",
+        "start_line": 254,
+        "end_line": 272,
+        "relevance": 0.4389
+      },
+      {
+        "path": "tests/test_step4_jd.py",
+        "start_line": 484,
+        "end_line": 515,
+        "relevance": 0.4177
+      },
+      {
+        "path": "tests/test_step4_jd.py",
+        "start_line": 234,
+        "end_line": 251,
+        "relevance": 0.4145
+      },
+      {
+        "path": "tests/test_step4_jd.py",
+        "start_line": 377,
+        "end_line": 389,
+        "relevance": 0.4107
+      },
+      {
+        "path": "tests/test_jd_output_contract.py",
+        "start_line": 153,
+        "end_line": 175,
+        "relevance": 0.408
+      },
+      {
+        "path": "tests/test_step4_jd.py",
+        "start_line": 518,
+        "end_line": 529,
+        "relevance": 0.4062
+      }
+    ],
+    "a20": [
+      {
+        "path": "portfolio/services/jd_analyzer.py",
+        "start_line": 199,
+        "end_line": 230,
+        "relevance": 0.4133
+      },
+      {
+        "path": "portfolio/prompts.py",
+        "start_line": 1,
+        "end_line": 21,
+        "relevance": 0.3953
+      },
+      {
+        "path": "portfolio/services/jd_analyzer.py",
+        "start_line": 1,
+        "end_line": 32,
+        "relevance": 0.3485
+      },
+      {
+        "path": "tests/test_step4_jd.py",
+        "start_line": 299,
+        "end_line": 330,
+        "relevance": 0.3282
+      },
+      {
+        "path": "portfolio/static/portfolio/app.js",
+        "start_line": 288,
+        "end_line": 313,
+        "relevance": 0.3006
+      },
+      {
+        "path": "tests/test_jd_output_contract.py",
+        "start_line": 66,
+        "end_line": 99,
+        "relevance": 0.2964
+      }
+    ],
+    "a21": [
+      {
+        "path": "tests/test_step4_jd.py",
+        "start_line": 392,
+        "end_line": 422,
+        "relevance": 0.3724
+      },
+      {
+        "path": "tests/test_step4_jd.py",
+        "start_line": 425,
+        "end_line": 455,
+        "relevance": 0.3594
+      },
+      {
+        "path": "portfolio/services/jd_analyzer.py",
+        "start_line": 338,
+        "end_line": 375,
+        "relevance": 0.3536
+      },
+      {
+        "path": "portfolio/domain.py",
+        "start_line": 122,
+        "end_line": 153,
+        "relevance": 0.3494
+      },
+      {
+        "path": "tests/test_step4_jd.py",
+        "start_line": 128,
+        "end_line": 155,
+        "relevance": 0.3426
+      },
+      {
+        "path": "tests/test_step4_jd.py",
+        "start_line": 377,
+        "end_line": 389,
+        "relevance": 0.3375
+      }
+    ],
+    "a22": [
+      {
+        "path": "README.md",
+        "start_line": 40,
+        "end_line": 76,
+        "relevance": 0.3252
+      },
+      {
+        "path": "tests/test_step2_conversation.py",
+        "start_line": 26,
+        "end_line": 60,
+        "relevance": 0.2995
+      },
+      {
+        "path": "portfolio/services/conversation.py",
+        "start_line": 246,
+        "end_line": 271,
+        "relevance": 0.299
+      },
+      {
+        "path": "README.md",
+        "start_line": 107,
+        "end_line": 127,
+        "relevance": 0.2962
+      },
+      {
+        "path": "tests/test_step2_conversation.py",
+        "start_line": 60,
+        "end_line": 82,
+        "relevance": 0.2959
+      },
+      {
+        "path": "portfolio/services/vector_store.py",
+        "start_line": 227,
+        "end_line": 256,
+        "relevance": 0.2872
+      }
+    ],
+    "a23": [
+      {
+        "path": "tests/test_step1_messages.py",
+        "start_line": 37,
+        "end_line": 52,
+        "relevance": 0.3761
+      },
+      {
+        "path": "tests/test_conversation.py",
+        "start_line": 613,
+        "end_line": 629,
+        "relevance": 0.3727
+      },
+      {
+        "path": "portfolio/static/portfolio/app.js",
+        "start_line": 390,
+        "end_line": 427,
+        "relevance": 0.3398
+      },
+      {
+        "path": "tests/test_conversation.py",
+        "start_line": 575,
+        "end_line": 612,
+        "relevance": 0.3365
+      },
+      {
+        "path": "portfolio/forms.py",
+        "start_line": 16,
+        "end_line": 42,
+        "relevance": 0.3358
+      },
+      {
+        "path": "portfolio/static/portfolio/app.js",
+        "start_line": 435,
+        "end_line": 437,
+        "relevance": 0.3091
+      }
+    ],
+    "a24": [
+      {
+        "path": "config/secret_key.py",
+        "start_line": 1,
+        "end_line": 35,
+        "relevance": 0.5455
+      },
+      {
+        "path": "config/secret_key.py",
+        "start_line": 77,
+        "end_line": 96,
+        "relevance": 0.5435
+      },
+      {
+        "path": "tests/test_secret_key.py",
+        "start_line": 1,
+        "end_line": 37,
+        "relevance": 0.5344
+      },
+      {
+        "path": "tests/test_bootstrap.py",
+        "start_line": 162,
+        "end_line": 193,
+        "relevance": 0.5259
+      },
+      {
+        "path": "config/settings.py",
+        "start_line": 1,
+        "end_line": 16,
+        "relevance": 0.5255
+      },
+      {
+        "path": "tests/test_secret_key.py",
+        "start_line": 38,
+        "end_line": 68,
+        "relevance": 0.521
+      }
+    ],
+    "u01": [
+      {
+        "path": "portfolio/services/github_client.py",
+        "start_line": 113,
+        "end_line": 126,
+        "relevance": 0.3372
+      },
+      {
+        "path": "tests/test_conversation.py",
+        "start_line": 318,
+        "end_line": 350,
+        "relevance": 0.3345
+      },
+      {
+        "path": "README.md",
+        "start_line": 359,
+        "end_line": 367,
+        "relevance": 0.3334
+      },
+      {
+        "path": "README.md",
+        "start_line": 129,
+        "end_line": 161,
+        "relevance": 0.329
+      },
+      {
+        "path": "tests/test_step3_rag.py",
+        "start_line": 1,
+        "end_line": 19,
+        "relevance": 0.3196
+      },
+      {
+        "path": "tests/test_browser_state.py",
+        "start_line": 86,
+        "end_line": 118,
+        "relevance": 0.3195
+      }
+    ],
+    "u02": [
+      {
+        "path": "portfolio/static/portfolio/app.js",
+        "start_line": 66,
+        "end_line": 82,
+        "relevance": 0.2714
+      },
+      {
+        "path": "tests/test_upstage_errors.py",
+        "start_line": 16,
+        "end_line": 38,
+        "relevance": 0.2312
+      },
+      {
+        "path": "tests/test_workshop_check.py",
+        "start_line": 293,
+        "end_line": 315,
+        "relevance": 0.2253
+      },
+      {
+        "path": "tests/test_step2_vector_store.py",
+        "start_line": 280,
+        "end_line": 305,
+        "relevance": 0.2249
+      },
+      {
+        "path": "portfolio/static/portfolio/app.js",
+        "start_line": 84,
+        "end_line": 111,
+        "relevance": 0.2234
+      },
+      {
+        "path": "tests/test_upstage_errors.py",
+        "start_line": 41,
+        "end_line": 53,
+        "relevance": 0.2228
+      }
+    ],
+    "u03": [
+      {
+        "path": "tests/test_bootstrap.py",
+        "start_line": 118,
+        "end_line": 149,
+        "relevance": 0.2785
+      },
+      {
+        "path": "tests/test_step2_vector_store.py",
+        "start_line": 403,
+        "end_line": 424,
+        "relevance": 0.2596
+      },
+      {
+        "path": "portfolio/management/commands/mobile_serve.py",
+        "start_line": 35,
+        "end_line": 66,
+        "relevance": 0.2532
+      },
+      {
+        "path": "portfolio/services/github_client.py",
+        "start_line": 128,
+        "end_line": 152,
+        "relevance": 0.2515
+      },
+      {
+        "path": "portfolio/services/factory.py",
+        "start_line": 59,
+        "end_line": 75,
+        "relevance": 0.2501
+      },
+      {
+        "path": "tests/test_workshop_check.py",
+        "start_line": 293,
+        "end_line": 315,
+        "relevance": 0.2481
+      }
+    ],
+    "u04": [
+      {
+        "path": "README.md",
+        "start_line": 80,
+        "end_line": 104,
+        "relevance": 0.2606
+      },
+      {
+        "path": "README.md",
+        "start_line": 163,
+        "end_line": 225,
+        "relevance": 0.249
+      },
+      {
+        "path": "README.md",
+        "start_line": 129,
+        "end_line": 161,
+        "relevance": 0.2239
+      },
+      {
+        "path": "portfolio/management/commands/workshop_check.py",
+        "start_line": 43,
+        "end_line": 67,
+        "relevance": 0.2238
+      },
+      {
+        "path": "portfolio/management/commands/mobile_serve.py",
+        "start_line": 1,
+        "end_line": 32,
+        "relevance": 0.2236
+      },
+      {
+        "path": "tests/test_step4_jd.py",
+        "start_line": 1,
+        "end_line": 28,
+        "relevance": 0.2219
+      }
+    ],
+    "u05": [
+      {
+        "path": "tests/test_step6_answer.py",
+        "start_line": 19,
+        "end_line": 43,
+        "relevance": 0.2615
+      },
+      {
+        "path": "portfolio/static/portfolio/app.js",
+        "start_line": 383,
+        "end_line": 388,
+        "relevance": 0.2558
+      },
+      {
+        "path": "tests/test_step1_messages.py",
+        "start_line": 1,
+        "end_line": 34,
+        "relevance": 0.2539
+      },
+      {
+        "path": "portfolio/forms.py",
+        "start_line": 16,
+        "end_line": 42,
+        "relevance": 0.2448
+      },
+      {
+        "path": "tests/test_step3_rag.py",
+        "start_line": 1,
+        "end_line": 19,
+        "relevance": 0.2442
+      },
+      {
+        "path": "tests/test_ui_contract.py",
+        "start_line": 58,
+        "end_line": 72,
+        "relevance": 0.2403
+      }
+    ],
+    "u06": [
+      {
+        "path": "README.md",
+        "start_line": 359,
+        "end_line": 367,
+        "relevance": 0.327
+      },
+      {
+        "path": "tests/test_domain.py",
+        "start_line": 54,
+        "end_line": 61,
+        "relevance": 0.3252
+      },
+      {
+        "path": "README.md",
+        "start_line": 163,
+        "end_line": 225,
+        "relevance": 0.299
+      },
+      {
+        "path": "portfolio/services/conversation.py",
+        "start_line": 435,
+        "end_line": 467,
+        "relevance": 0.2984
+      },
+      {
+        "path": "portfolio/static/portfolio/app.js",
+        "start_line": 254,
+        "end_line": 260,
+        "relevance": 0.298
+      },
+      {
+        "path": "portfolio/views.py",
+        "start_line": 136,
+        "end_line": 165,
+        "relevance": 0.2958
+      }
+    ]
+  }
+}
