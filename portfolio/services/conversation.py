@@ -15,7 +15,7 @@ from portfolio.domain import (
 )
 from portfolio.errors import WorkshopError
 from portfolio.services.jd_analyzer import analyze_jd
-from portfolio.services.rag import ChatModel, answer_with_context  # noqa: F401
+from portfolio.services.rag import ChatModel, answer_with_context
 from portfolio.services.repository_index import (
     RepositoryIndexResult,
     RepositoryIndexService,
@@ -35,9 +35,7 @@ class ConversationKind(StrEnum):
     JD_RESULT = "jd_result"
 
 
-ConversationActionValue = Literal[
-    "confirm_replace", "confirm_private", "cancel", "start_jd"
-]
+ConversationActionValue = Literal["confirm_replace", "confirm_private", "cancel", "start_jd"]
 
 
 class ConversationAction(BaseModel):
@@ -388,10 +386,8 @@ class ConversationService:
                 "invalid_conversation_action",
                 "확인할 저장소 정보가 없습니다. URL을 다시 보내주세요.",
             )
-        if (
-            not _valid_active_identity(pending.get("expected_active"))
-            or pending.get("expected_active") != _active_identity(active)
-        ):
+        pending_active = pending.get("expected_active")
+        if not _valid_active_identity(pending_active) or pending_active != _active_identity(active):
             raise WorkshopError(
                 "repository_changed",
                 "확인하는 동안 활성 저장소가 바뀌었습니다. URL을 다시 보내주세요.",
@@ -407,9 +403,7 @@ class ConversationService:
             session,
             latest,
             private_confirmed=action == "confirm_private",
-            expected_active=ActiveRepositoryExpectation(
-                active=pending["expected_active"]
-            ),
+            expected_active=ActiveRepositoryExpectation(active=pending["expected_active"]),
         )
 
     def _index_repository(

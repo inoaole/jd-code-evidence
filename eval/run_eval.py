@@ -37,7 +37,9 @@ def score(questions: list[dict], retrievals: dict[str, list[dict]]) -> dict:
     """retrievals: question id -> top-K hits [{path, start_line, end_line, relevance}], best first."""
     answerable = [q for q in questions if q["answerable"]]
     unanswerable = [q for q in questions if not q["answerable"]]
-    file_hits = [q["id"] for q in answerable if any(h["path"] == q["gold_path"] for h in retrievals[q["id"]])]
+    file_hits = [
+        q["id"] for q in answerable if any(h["path"] == q["gold_path"] for h in retrievals[q["id"]])
+    ]
     line_hits = [q["id"] for q in answerable if any(_line_hit(q, h) for h in retrievals[q["id"]])]
     sweep = []
     for t in THRESHOLDS:
@@ -45,7 +47,9 @@ def score(questions: list[dict], retrievals: dict[str, list[dict]]) -> dict:
         sweep.append(
             {
                 "threshold": t,
-                "answerable_hit": sum(any(_line_hit(q, h) for h in kept[q["id"]]) for q in answerable),
+                "answerable_hit": sum(
+                    any(_line_hit(q, h) for h in kept[q["id"]]) for q in answerable
+                ),
                 "answerable_refused": sum(not kept[q["id"]] for q in answerable),
                 "unanswerable_refused": sum(not kept[q["id"]] for q in unanswerable),
             }
@@ -84,7 +88,8 @@ def _corpus():
         max_file_bytes=limits.max_file_bytes,
     )
     files = []
-    for item in selection.selected:  # same filters as GitHubClient._decode_blob: no NUL bytes, UTF-8 only
+    # same filters as GitHubClient._decode_blob: no NUL bytes, UTF-8 only
+    for item in selection.selected:
         raw = git("show", f"{commit}:{item.path}")
         if b"\x00" in raw:
             continue
@@ -95,16 +100,13 @@ def _corpus():
     return commit, files, limits, build_code_documents
 
 
-def main() -> None:
+def index_corpus(settings):
+    """Index the repo at CORPUS_COMMIT into a fresh eval store; return (store, run metadata)."""
     from langchain_upstage import UpstageEmbeddings
 
     from portfolio.domain import ActiveRepository, RepositoryInfo, RepositoryRef
-    from portfolio.runtime import WorkshopSettings
     from portfolio.services.vector_store import PortfolioVectorStore
 
-    settings = WorkshopSettings(_env_file=ROOT / ".env")
-    if settings.upstage_api_key is None:
-        raise SystemExit("UPSTAGE_API_KEY is empty in .env")
     commit, files, limits, build_code_documents = _corpus()
     info = RepositoryInfo(
         ref=RepositoryRef(
@@ -135,8 +137,16 @@ def main() -> None:
             indexed_chunks=len(documents),
         ),
     )
+    return store, {
+        "corpus_commit": commit,
+        "files": len(files),
+        "chunks": len(documents),
+        "chunks_excluded_files": len(excluded),
+    }
 
-    questions = load_questions()
+
+def retrieve_all(store, questions: list[dict]) -> dict[str, list[dict]]:
+    """Top-K hits per question id, best first, with no relevance cutoff."""
     retrievals = {}
     for q in questions:
         # -inf keeps the true top K; RetrievedChunk clamps relevance to [0, 1]
@@ -150,23 +160,40 @@ def main() -> None:
             }
             for c in chunks
         ]
-    result = score(questions, retrievals)
-    run = {
-        "date": date.today().isoformat(),
-        "corpus_commit": commit,
-        "embedding_model": settings.upstage_embedding_model,
-        "files": len(files),
-        "chunks": len(documents),
-        "chunks_excluded_files": len(excluded),
-        "k": K,
-        **result,
-        "retrievals": retrievals,
-    }
+    return retrievals
+
+
+def write_report(run: dict) -> str:
+    """Write eval/results.json and eval/results.md; return the Markdown report."""
     (ROOT / "eval" / "results.json").write_text(
         json.dumps(run, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    (ROOT / "eval" / "results.md").write_text(_report(run), encoding="utf-8")
-    print(_report(run))
+    report = _report(run)
+    (ROOT / "eval" / "results.md").write_text(report, encoding="utf-8")
+    return report
+
+
+def main() -> None:
+    from portfolio.runtime import WorkshopSettings
+
+    settings = WorkshopSettings(_env_file=ROOT / ".env")
+    if settings.upstage_api_key is None:
+        raise SystemExit("UPSTAGE_API_KEY is empty in .env")
+    store, corpus = index_corpus(settings)
+    questions = load_questions()
+    retrievals = retrieve_all(store, questions)
+    run = {
+        "date": date.today().isoformat(),
+        "corpus_commit": corpus["corpus_commit"],
+        "embedding_model": settings.upstage_embedding_model,
+        "files": corpus["files"],
+        "chunks": corpus["chunks"],
+        "chunks_excluded_files": corpus["chunks_excluded_files"],
+        "k": K,
+        **score(questions, retrievals),
+        "retrievals": retrievals,
+    }
+    print(write_report(run))
 
 
 def _report(run: dict) -> str:
@@ -178,18 +205,18 @@ def _report(run: dict) -> str:
     )
     return f"""# Retrieval eval
 
-Run {run['date']} on this repository at commit `{run['corpus_commit'][:7]}` ({run['files']} files, {run['chunks']} chunks), embeddings `{run['embedding_model']}`, top {run['k']}.
+Run {run["date"]} on this repository at commit `{run["corpus_commit"][:7]}` ({run["files"]} files, {run["chunks"]} chunks), embeddings `{run["embedding_model"]}`, top {run["k"]}.
 Questions and gold labels (file + line range) were written with Claude Code and checked against the files at that commit: {a} answerable, {u} about things the repo does not contain. Retrieval only; no answers are generated or judged.
 
-- Gold file in the top {run['k']}: {run['file_recall_at_k']}/{a}
-- A top-{run['k']} chunk overlaps the gold lines: {run['line_hit_at_k']}/{a}
+- Gold file in the top {run["k"]}: {run["file_recall_at_k"]}/{a}
+- A top-{run["k"]} chunk overlaps the gold lines: {run["line_hit_at_k"]}/{a}
 
 | threshold | answerable: gold lines kept | answerable: refused | unanswerable: refused |
 |---|---|---|---|
 {rows}
 
-Misses (gold file not in top {run['k']}): {', '.join(run['file_misses']) or 'none'}
-Misses (gold lines not in top {run['k']}): {', '.join(run['line_misses']) or 'none'}
+Misses (gold file not in top {run["k"]}): {", ".join(run["file_misses"]) or "none"}
+Misses (gold lines not in top {run["k"]}): {", ".join(run["line_misses"]) or "none"}
 
 Per-question retrievals: `eval/results.json`. Rerun: `uv run --extra dev python -m eval.run_eval`.
 """

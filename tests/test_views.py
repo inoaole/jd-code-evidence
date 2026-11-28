@@ -261,6 +261,18 @@ def test_safe_endpoint_hides_unexpected_exception_message():
     assert "private_function" not in serialized
 
 
+def test_safe_endpoint_logs_unexpected_exception_with_traceback(caplog):
+    def endpoint(_request):
+        raise RuntimeError("index exploded")
+
+    with caplog.at_level("ERROR", logger="portfolio.views"):
+        views.safe_endpoint(endpoint)(Mock())
+
+    [record] = caplog.records
+    assert record.name == "portfolio.views"
+    assert record.exc_info[0] is RuntimeError
+
+
 def test_health_uses_manifest_marker_for_public_status(client, tmp_path):
     settings = public_settings()
     settings.chroma_path = tmp_path / "chroma"

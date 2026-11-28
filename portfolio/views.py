@@ -1,5 +1,6 @@
 from collections.abc import Callable
 from functools import wraps
+import logging
 
 from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import render
@@ -18,6 +19,8 @@ from portfolio.services.factory import (
     get_settings,
     get_vector_store,
 )
+
+logger = logging.getLogger(__name__)
 
 
 def _invalid(form) -> JsonResponse:
@@ -40,6 +43,7 @@ def safe_endpoint(view: Callable[..., JsonResponse]):
         except WorkshopError as error:
             return _error(error)
         except Exception:
+            logger.exception("Unhandled error in %s", view.__name__)
             return JsonResponse(
                 {"ok": False, "code": "unexpected", "message": "요청을 처리하지 못했습니다."},
                 status=500,
@@ -100,10 +104,9 @@ def _session_reply(request: HttpRequest) -> tuple[ConversationReply, str]:
     active = get_vector_store().active_repository()
     state = request.session.get("conversation_state")
     pending = request.session.get("pending_repository")
-    pending_is_valid = (
-        _pending_repository_is_valid(pending)
-        and pending["expected_active"] == _active_repository_identity(active)
-    )
+    pending_is_valid = _pending_repository_is_valid(pending) and pending[
+        "expected_active"
+    ] == _active_repository_identity(active)
 
     if (
         state == "waiting_for_replace_confirmation"
@@ -133,8 +136,7 @@ def _session_reply(request: HttpRequest) -> tuple[ConversationReply, str]:
             replacement_message = f"{active.repository} 저장소의 최신 코드로 갱신합니다. "
         elif active:
             replacement_message = (
-                f"현재 {active.repository} 저장소를 "
-                f"{pending['repository']} 저장소로 교체합니다. "
+                f"현재 {active.repository} 저장소를 {pending['repository']} 저장소로 교체합니다. "
             )
         else:
             replacement_message = ""
