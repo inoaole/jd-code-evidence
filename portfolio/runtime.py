@@ -10,7 +10,7 @@ class WorkshopSettings(BaseSettings):
     github_token: SecretStr | None = Field(default=None, validation_alias="GITHUB_TOKEN")
     use_sample_github: bool = Field(False, validation_alias="USE_SAMPLE_GITHUB")
     upstage_api_key: SecretStr | None = Field(default=None, validation_alias="UPSTAGE_API_KEY")
-    upstage_chat_model: str = Field("solar-pro3", validation_alias="UPSTAGE_CHAT_MODEL")
+    upstage_chat_model: str = Field("solar-pro-4", validation_alias="UPSTAGE_CHAT_MODEL")
     upstage_embedding_model: str = Field(
         "solar-embedding-1-large", validation_alias="UPSTAGE_EMBEDDING_MODEL"
     )
