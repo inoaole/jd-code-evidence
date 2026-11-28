@@ -527,3 +527,23 @@ def test_analysis_returns_exactly_three_actions_and_questions():
 
     assert result.actions == ACTIONS
     assert result.interview_questions == INTERVIEW_QUESTIONS
+
+
+def test_evidence_prompt_names_every_requirement_item_field():
+    requirement = "Django experience"
+    store = Mock()
+    store.search.return_value = [django_chunk()]
+    model = sequenced_model(
+        requirements_json([{"requirement": requirement, "priority": "required"}]),
+        evidence_json([requirement_output(requirement, source_urls=[DJANGO_URL])]),
+    )
+
+    jd_analyzer.analyze_jd(model, store, valid_jd())
+
+    evidence_prompt = model.calls[1][1].content
+    for field in ("evidence_level", "evidence_summary", "source_urls"):
+        assert field in evidence_prompt
+
+
+def test_led_a_team_is_not_code_verifiable():
+    assert jd_analyzer._is_code_unverifiable("Has led a team of 3+ engineers") is True

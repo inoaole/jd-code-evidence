@@ -137,7 +137,9 @@ def _invoke_evidence(
         [
             f"fixed_requirements: {_prompt_data(fixed_requirements)}",
             *contexts,
-            "JSON fields: requirements, actions, interview_questions",
+            "JSON fields: requirements, actions, interview_questions; "
+            "requirement item fields: requirement, priority, "
+            "evidence_level (strong|partial|none), evidence_summary, source_urls",
         ]
     )
     return _invoke_json(
@@ -218,6 +220,7 @@ _ENGLISH_UNVERIFIABLE_PATTERNS = (
     r"\bteam\s+lead\b",
     r"\bpeople\s+management\b",
     r"\bmanag(?:e|ed|ing)\s+(?:a|the)\s+team\b",
+    r"\b(?:lead|led|leading)\s+(?:a|the)\s+team\b",
 )
 _TEAM_SIZE_PATTERNS = (
     r"팀\s*규모",
