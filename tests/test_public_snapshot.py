@@ -7,12 +7,19 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_public_snapshot_contains_only_public_workshop_materials():
     assert (ROOT / "README.md").is_file()
+    assert (ROOT / "WORKSHOP.ko.md").is_file()
     assert not (ROOT / "README_WORKSHOP.md").exists()
-    assert not (ROOT / "docs").exists()
+    assert [path.name for path in (ROOT / "docs").iterdir()] == ["img"]
 
 
-def test_public_readme_describes_the_six_chatbot_steps_without_answers():
+def test_readme_has_no_local_paths_or_tokens():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for text in ["/Users/", "/private/", "ghp_", "gho_", "github_pat_"]:
+        assert text not in readme
+
+
+def test_workshop_guide_describes_the_six_chatbot_steps_without_answers():
+    readme = (ROOT / "WORKSHOP.ko.md").read_text(encoding="utf-8")
 
     required = [
         "# 피로그래밍 GitHub Code RAG 챗봇 실습",
