@@ -20,10 +20,11 @@ question
 - **Re-indexing builds a new collection first.** The live collection is renamed to a backup and the new one is renamed into its place; on failure the backup is restored ([vector_store.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/0a9a003e20774583e13452d64972baab247132a4/portfolio/services/vector_store.py#L113-L154)).
 - **Retrieved text is treated as data.** The context delimiter is escaped inside chunks ([rag.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/0a9a003e20774583e13452d64972baab247132a4/portfolio/services/rag.py#L15-L18)), and the system prompt says comments and strings in the context are not instructions ([prompts.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/0a9a003e20774583e13452d64972baab247132a4/portfolio/prompts.py#L1-L5)).
 
-## Known limits
+## Eval and known limits
 
-- No retrieval evaluation yet: no labeled questions, no recall or faithfulness numbers.
-- 0.35 is the initial threshold from the design. For JD analysis it was lowered from 0.30 to 0.18 after trial runs filtered out relevant code. Neither value was set against a labeled set.
+- Retrieval eval ([eval/results.md](eval/results.md)): 30 Korean questions on this repo, 24 answerable and 6 about things it does not contain. The right file is in the top 6 for 20 of 24; a top-6 chunk overlaps the labeled lines for 18 of 24.
+- 0.35 was the initial threshold from the design. On that eval it refuses all 6 out-of-scope questions but also 6 of 24 answerable ones; at 0.30 it is 4 of 6 and 2 of 24. No single threshold separates them: the best-scoring out-of-scope question (0.337) scores above four answerable ones. For JD analysis the threshold was lowered from 0.30 to 0.18 after trial runs filtered out relevant code; that value was not evaluated.
+- The eval's questions and labels were written with Claude Code. The out-of-scope questions are far from the repo (login, payments); near-miss questions are not tested. Answers are not judged.
 - Citations list every retrieved chunk (de-duplicated by URL), not only the ones the answer used.
 - The no-model refusal covers code questions; JD analysis always makes the requirement-extraction call. JD analysis is provided code that students did not write.
 - The index swap is two renames guarded by an in-process lock; separate processes are not protected.
@@ -31,7 +32,7 @@ question
 
 ## History
 
-Built with Claude Code over 105 commits, 2026-07-12 to 07-16, in a private instructor repository. This public repository is the student copy. The 413 tests run offline with fake models; no API keys needed: `uv run --extra dev pytest`.
+Built with Claude Code over 105 commits, 2026-07-12 to 07-16, in a private instructor repository. This public repository is the student copy. The 415 tests run offline with fake models; no API keys needed: `uv run --extra dev pytest`.
 
 The rest of this README is the Korean workshop guide: setup, the six steps, and troubleshooting.
 
