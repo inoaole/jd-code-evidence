@@ -10,7 +10,7 @@ def test_public_snapshot_contains_only_public_workshop_materials():
     assert (ROOT / "WORKSHOP.ko.md").is_file()
     assert not (ROOT / "README_WORKSHOP.md").exists()
     docs = [path.name for path in (ROOT / "docs").iterdir() if not path.name.startswith(".")]
-    assert docs == ["img"]
+    assert sorted(docs) == ["demo", "img"]
 
 
 def test_readme_has_no_local_paths_or_tokens():
