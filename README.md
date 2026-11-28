@@ -1,3 +1,40 @@
+# Code RAG chatbot (Pirogramming workshop)
+
+A Django app that answers questions about a GitHub repository using only code it retrieved, with every citation pinned to a commit and line range. When no chunk passes the relevance threshold, it refuses without calling the model.
+
+I built it and taught it at Pirogramming, a dev club, to about 30 students in one 150-minute session. Students wrote six functions; `main` is the version they started from, and this `solution` branch has them filled in.
+
+```text
+question
+  → Chroma search (Upstage embeddings, top 6, relevance ≥ 0.35)
+  → nothing passes: fixed refusal, the model is not called
+  → otherwise: chunks with path and line range → Upstage Solar → answer
+  → citations built from stored metadata, not from the answer text
+```
+
+## Design decisions
+
+- **Refuse before the model is called.** With no chunk above the threshold, the answer is a fixed sentence and the LLM is never invoked ([rag.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/0a9a003e20774583e13452d64972baab247132a4/portfolio/services/rag.py#L88-L89)).
+- **Citations come from the index, not the model.** Each chunk stores its path, line range and a URL pinned to the indexed commit ([code_documents.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/0a9a003e20774583e13452d64972baab247132a4/portfolio/services/code_documents.py#L66-L70)); citations are built from that metadata ([rag.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/0a9a003e20774583e13452d64972baab247132a4/portfolio/services/rag.py#L39-L55)), so the model cannot invent a link.
+- **JD evidence is checked against what was retrieved.** Source URLs the model returns are kept only if they were in the retrieved set ([jd_analyzer.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/0a9a003e20774583e13452d64972baab247132a4/portfolio/services/jd_analyzer.py#L286-L287)).
+- **Re-indexing is swapped in atomically.** A new collection is built and renamed over the live one; the backup is restored on failure ([vector_store.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/0a9a003e20774583e13452d64972baab247132a4/portfolio/services/vector_store.py#L113-L154)).
+- **Retrieved text is treated as data.** The context delimiter is escaped inside chunks ([rag.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/0a9a003e20774583e13452d64972baab247132a4/portfolio/services/rag.py#L15-L18)), and the system prompt says comments and strings in the context are not instructions ([prompts.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/0a9a003e20774583e13452d64972baab247132a4/portfolio/prompts.py#L1-L5)).
+
+## Known limits
+
+- No retrieval evaluation yet: no labeled questions, no recall or faithfulness numbers.
+- 0.35 is the initial threshold from the design. For JD analysis it was lowered from 0.30 to 0.18 after trial runs filtered out relevant code. Neither value was set against a labeled set.
+- Citations list every retrieved chunk, not only the ones the answer used.
+- Prompt-injection handling is the delimiter escape and one prompt line; there is no adversarial test.
+
+## History
+
+Built with Claude Code over 105 commits, 2026-07-12 to 07-16, in a private instructor repository. This public repository is the student copy. The 413 tests use fake models and run without API keys: `uv run --extra dev pytest`.
+
+The rest of this README is the Korean workshop guide: setup, the six steps, and troubleshooting.
+
+---
+
 # 피로그래밍 GitHub Code RAG 챗봇 실습
 
 > 버전: `v1.0.0` · 권장 Python: `3.13`
