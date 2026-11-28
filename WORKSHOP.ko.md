@@ -39,7 +39,7 @@ RAG는 새로운 모델 하나가 아니라 검색, Context 구성, Prompt 구�
 ## 프로젝트 구조
 
 ```text
-pirogramming-portfolio-rag-workshop/
+jd-code-evidence/
 ├── config/                              Django 프로젝트 설정
 ├── portfolio/
 │   ├── management/commands/
@@ -125,8 +125,8 @@ Chat 모델과 Embedding 모델을 호출할 때 사용하는 인증 값입니�
 저장소를 내려받습니다.
 
 ```bash
-git clone https://github.com/inoaole/pirogramming-portfolio-rag-workshop.git
-cd pirogramming-portfolio-rag-workshop
+git clone https://github.com/inoaole/jd-code-evidence.git
+cd jd-code-evidence
 git checkout main    # 실습 시작 코드 (기본 브랜치 solution은 완성본)
 ```
 

@@ -1,6 +1,6 @@
 # jd-code-evidence
 
-[![CI](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/actions/workflows/ci.yml/badge.svg?branch=solution)](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/actions/workflows/ci.yml)
+[![CI](https://github.com/inoaole/jd-code-evidence/actions/workflows/ci.yml/badge.svg?branch=solution)](https://github.com/inoaole/jd-code-evidence/actions/workflows/ci.yml)
 ![Python 3.13 in CI](https://img.shields.io/badge/python-3.13-blue)
 ![Django 5.2](https://img.shields.io/badge/django-5.2-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -34,8 +34,8 @@ Requirements that code cannot show, such as years of experience, team size, lead
 Needs Python 3.11 to 3.13, [uv](https://docs.astral.sh/uv/), an Upstage API key and a read-only GitHub token (how to get both: [WORKSHOP.ko.md](WORKSHOP.ko.md)).
 
 ```bash
-git clone https://github.com/inoaole/pirogramming-portfolio-rag-workshop.git
-cd pirogramming-portfolio-rag-workshop
+git clone https://github.com/inoaole/jd-code-evidence.git
+cd jd-code-evidence
 cp .env.example .env          # set GITHUB_TOKEN and UPSTAGE_API_KEY
 uv run --extra dev pytest     # 392 tests, offline, no keys
 uv run python manage.py runserver 127.0.0.1:8000
@@ -62,13 +62,13 @@ For a code question, the question is searched (top 6); if no chunk reaches 0.35,
 
 | Decision | Why | Code |
 |---|---|---|
-| JD evidence is checked against what was retrieved | Source URLs the model returns are kept only if they were retrieved for that requirement; with none left, the requirement becomes `none`. | [jd_analyzer.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/712d0c5aee1fa307ee9f1df46f1deddb82109a1f/portfolio/services/jd_analyzer.py#L289-L290) |
-| Non-code requirements are forced to `none` | Experience length, team size, leadership and communication are matched by a fixed list of Korean and English patterns before the model's answer is used. | [jd_analyzer.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/712d0c5aee1fa307ee9f1df46f1deddb82109a1f/portfolio/services/jd_analyzer.py#L280-L282), [patterns](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/712d0c5aee1fa307ee9f1df46f1deddb82109a1f/portfolio/services/jd_analyzer.py#L201-L248) |
-| The score is computed, not generated | Weights live in code (`required` 2, `preferred` 1; strong 1, partial 0.5, none 0); the model is never asked for a number. | [domain.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/712d0c5aee1fa307ee9f1df46f1deddb82109a1f/portfolio/domain.py#L133-L145) |
-| Refuse before the model is called | With no chunk above the threshold, a code question gets a fixed sentence and the LLM is never invoked. | [rag.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/8cb36eca39d1b4074f73f0d6d5fc317214d8c7e2/portfolio/services/rag.py#L88-L89) |
-| Citations come from the index, not the model | Each chunk stores its path, line range and a URL pinned to the indexed commit; citations are built from that metadata. File and line numbers written inside answer text are not checked. | [code_documents.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/8cb36eca39d1b4074f73f0d6d5fc317214d8c7e2/portfolio/services/code_documents.py#L66-L70), [rag.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/8cb36eca39d1b4074f73f0d6d5fc317214d8c7e2/portfolio/services/rag.py#L39-L55) |
-| Re-indexing builds a new collection first | The live collection is renamed to a backup and the new one is renamed into its place; on failure the backup is restored. | [vector_store.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/8cb36eca39d1b4074f73f0d6d5fc317214d8c7e2/portfolio/services/vector_store.py#L113-L154) |
-| Retrieved text is treated as data | The context delimiter is escaped inside chunks, and the system prompts say comments and strings in the context are not instructions. | [rag.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/8cb36eca39d1b4074f73f0d6d5fc317214d8c7e2/portfolio/services/rag.py#L15-L18), [prompts.py](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/blob/8cb36eca39d1b4074f73f0d6d5fc317214d8c7e2/portfolio/prompts.py#L1-L5) |
+| JD evidence is checked against what was retrieved | Source URLs the model returns are kept only if they were retrieved for that requirement; with none left, the requirement becomes `none`. | [jd_analyzer.py](https://github.com/inoaole/jd-code-evidence/blob/712d0c5aee1fa307ee9f1df46f1deddb82109a1f/portfolio/services/jd_analyzer.py#L289-L290) |
+| Non-code requirements are forced to `none` | Experience length, team size, leadership and communication are matched by a fixed list of Korean and English patterns before the model's answer is used. | [jd_analyzer.py](https://github.com/inoaole/jd-code-evidence/blob/712d0c5aee1fa307ee9f1df46f1deddb82109a1f/portfolio/services/jd_analyzer.py#L280-L282), [patterns](https://github.com/inoaole/jd-code-evidence/blob/712d0c5aee1fa307ee9f1df46f1deddb82109a1f/portfolio/services/jd_analyzer.py#L201-L248) |
+| The score is computed, not generated | Weights live in code (`required` 2, `preferred` 1; strong 1, partial 0.5, none 0); the model is never asked for a number. | [domain.py](https://github.com/inoaole/jd-code-evidence/blob/712d0c5aee1fa307ee9f1df46f1deddb82109a1f/portfolio/domain.py#L133-L145) |
+| Refuse before the model is called | With no chunk above the threshold, a code question gets a fixed sentence and the LLM is never invoked. | [rag.py](https://github.com/inoaole/jd-code-evidence/blob/8cb36eca39d1b4074f73f0d6d5fc317214d8c7e2/portfolio/services/rag.py#L88-L89) |
+| Citations come from the index, not the model | Each chunk stores its path, line range and a URL pinned to the indexed commit; citations are built from that metadata. File and line numbers written inside answer text are not checked. | [code_documents.py](https://github.com/inoaole/jd-code-evidence/blob/8cb36eca39d1b4074f73f0d6d5fc317214d8c7e2/portfolio/services/code_documents.py#L66-L70), [rag.py](https://github.com/inoaole/jd-code-evidence/blob/8cb36eca39d1b4074f73f0d6d5fc317214d8c7e2/portfolio/services/rag.py#L39-L55) |
+| Re-indexing builds a new collection first | The live collection is renamed to a backup and the new one is renamed into its place; on failure the backup is restored. | [vector_store.py](https://github.com/inoaole/jd-code-evidence/blob/8cb36eca39d1b4074f73f0d6d5fc317214d8c7e2/portfolio/services/vector_store.py#L113-L154) |
+| Retrieved text is treated as data | The context delimiter is escaped inside chunks, and the system prompts say comments and strings in the context are not instructions. | [rag.py](https://github.com/inoaole/jd-code-evidence/blob/8cb36eca39d1b4074f73f0d6d5fc317214d8c7e2/portfolio/services/rag.py#L15-L18), [prompts.py](https://github.com/inoaole/jd-code-evidence/blob/8cb36eca39d1b4074f73f0d6d5fc317214d8c7e2/portfolio/prompts.py#L1-L5) |
 
 ## Eval
 
