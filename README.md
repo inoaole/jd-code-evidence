@@ -39,7 +39,7 @@ Needs Python 3.11 to 3.13, [uv](https://docs.astral.sh/uv/), an Upstage API key 
 
 ```bash
 git clone https://github.com/inoaole/pirogramming-portfolio-rag-workshop.git && cd pirogramming-portfolio-rag-workshop && git checkout solution
-cp .env.example .env    # set GITHUB_TOKEN, UPSTAGE_API_KEY, UPSTAGE_CHAT_MODEL=solar-pro-4 (see Known limits)
+cp .env.example .env    # set GITHUB_TOKEN and UPSTAGE_API_KEY
 uv run --extra dev pytest    # 390 tests, offline, no keys
 uv run python manage.py runserver 127.0.0.1:8000    # open the page and paste a GitHub repository URL
 ```
@@ -88,7 +88,6 @@ Details and per-question misses: [eval/results.md](eval/results.md), [eval/resul
 - The no-model refusal covers code questions; JD analysis always makes the requirement-extraction call. JD analysis is provided code that students did not write.
 - The index swap is two renames guarded by an in-process lock; separate processes are not protected.
 - Prompt-injection handling is the delimiter escape and one prompt line; there is no adversarial test.
-- Upstage has retired `solar-pro3`, the default chat model in `.env.example` and `portfolio/runtime.py`; with it every answer fails with an Upstage error. Set `UPSTAGE_CHAT_MODEL=solar-pro-4`, as in the run above.
 - The app indexes a repository's default branch only. For this repository that is `main`, the workshop starter, so the exchange above cites starter code.
 
 ## Layout
@@ -113,4 +112,4 @@ I taught this at Pirogramming, a dev club, to about 30 students in one 150-minut
 
 ## History
 
-Built with Claude Code over 105 commits, 2026-07-12 to 07-16, in a private instructor repository; this public repository is the student copy. After the taught version, the eval and an English overview were added as direct commits. Every change since then went through an issue and a squash-merged pull request: [#2](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/pull/2) removed the Tailscale scaffolding, [#4](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/pull/4) renamed lesson-numbered tests, [#6](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/pull/6) added error logging and split the eval script, [#8](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/pull/8) moved session logic out of the views, [#10](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/pull/10) rewrote this README, and [#12](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/pull/12) pinned its code links to the merge commit.
+Built with Claude Code over 105 commits, 2026-07-12 to 07-16, in a private instructor repository; this public repository is the student copy. After the taught version, the eval and an English overview were added as direct commits. Every change since then went through an issue and a squash-merged pull request: [#2](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/pull/2) removed the Tailscale scaffolding, [#4](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/pull/4) renamed lesson-numbered tests, [#6](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/pull/6) added error logging and split the eval script, [#8](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/pull/8) moved session logic out of the views, [#10](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/pull/10) rewrote this README, [#12](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/pull/12) pinned its code links to the merge commit, and later fixes are in the [closed pull requests](https://github.com/inoaole/pirogramming-portfolio-rag-workshop/pulls?q=is%3Apr+is%3Aclosed).

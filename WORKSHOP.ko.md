@@ -163,7 +163,7 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 GITHUB_TOKEN=본인의_fine_grained_token
 USE_SAMPLE_GITHUB=false
 UPSTAGE_API_KEY=본인의_upstage_api_key
-UPSTAGE_CHAT_MODEL=solar-pro3
+UPSTAGE_CHAT_MODEL=solar-pro-4
 UPSTAGE_EMBEDDING_MODEL=solar-embedding-1-large
 CHROMA_PATH=.workshop/chroma
 ```
