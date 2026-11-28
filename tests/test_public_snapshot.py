@@ -9,7 +9,8 @@ def test_public_snapshot_contains_only_public_workshop_materials():
     assert (ROOT / "README.md").is_file()
     assert (ROOT / "WORKSHOP.ko.md").is_file()
     assert not (ROOT / "README_WORKSHOP.md").exists()
-    assert [path.name for path in (ROOT / "docs").iterdir()] == ["img"]
+    docs = [path.name for path in (ROOT / "docs").iterdir() if not path.name.startswith(".")]
+    assert docs == ["img"]
 
 
 def test_readme_has_no_local_paths_or_tokens():
@@ -51,6 +52,7 @@ def test_workshop_guide_describes_the_six_chatbot_steps_without_answers():
         "python -m pytest tests/test_rag_prompt.py -q",
         "python -m pytest tests/test_rag_citations.py -q",
         "python -m pytest tests/test_rag_answer.py -q",
+        "`main` 브랜치에서는 같은 테스트가 `tests/test_step1_messages.py`",
         "python manage.py workshop_check",
         "python manage.py runserver 127.0.0.1:8000",
         "WorkshopStepIncomplete",

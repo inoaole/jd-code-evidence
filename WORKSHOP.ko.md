@@ -188,6 +188,8 @@ python manage.py workshop_check
 
 각 Step에서 지정된 함수만 수정하고 해당 테스트를 통과시킨 뒤 다음 단계로 이동합니다. 아래 명령은 활성화된 가상환경의 Python을 사용하도록 `python -m pytest` 형태로 실행합니다.
 
+아래 테스트 파일 이름은 `solution` 브랜치 기준입니다. `main` 브랜치에서는 같은 테스트가 `tests/test_step1_messages.py`, `test_step2_conversation.py`, `test_step3_context.py`, `test_step4_prompt.py`, `test_step5_citations.py`, `test_step6_answer.py`에 있습니다.
+
 ### Step 1 — 브라우저 메시지를 서버로 전달하기
 
 - 위치: `portfolio/views.py`의 `messages` 함수 전체
