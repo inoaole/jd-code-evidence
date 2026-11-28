@@ -3,7 +3,7 @@ from portfolio.services.rag import answer_with_context
 from tests.rag_cases import RecordingModel, chunk
 
 
-def test_rag_compatibility_flow_keeps_the_pre_revision_command_working():
+def test_answer_with_context_returns_answer_citations_and_retrieved_chunks():
     model = RecordingModel("login 함수에서 인증합니다.")
     retrieved = chunk()
 

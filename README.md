@@ -234,7 +234,7 @@ python manage.py workshop_check
 - 역할: 입력 검증, session 전달, 서비스 호출, JSON 응답
 
 ```bash
-python -m pytest tests/test_step1_messages.py -q
+python -m pytest tests/test_messages_view.py -q
 ```
 
 ### Step 2 — 질문을 검색과 RAG 답변에 연결하기
@@ -244,7 +244,7 @@ python -m pytest tests/test_step1_messages.py -q
 - 역할: Top 6 검색, `answer_with_context` 호출, `ConversationReply` 반환
 
 ```bash
-python -m pytest tests/test_step2_conversation.py -q
+python -m pytest tests/test_code_question.py -q
 ```
 
 ### Step 3 — 검색 결과를 Context로 만들기
@@ -253,7 +253,7 @@ python -m pytest tests/test_step2_conversation.py -q
 - 역할: repository, path, lines, URL, content를 `<portfolio_context>`로 조립
 
 ```bash
-python -m pytest tests/test_step3_context.py -q
+python -m pytest tests/test_rag_context.py -q
 ```
 
 ### Step 4 — 최근 대화와 질문을 Prompt로 조립하기
@@ -262,7 +262,7 @@ python -m pytest tests/test_step3_context.py -q
 - 역할: 최근 대화 6개, 검색 Context, 현재 질문을 일정한 순서로 결합
 
 ```bash
-python -m pytest tests/test_step4_prompt.py -q
+python -m pytest tests/test_rag_prompt.py -q
 ```
 
 ### Step 5 — 검색 Metadata에서 출처 만들기
@@ -271,7 +271,7 @@ python -m pytest tests/test_step4_prompt.py -q
 - 역할: 빈 URL 제외, 중복 제거, relevance 보존
 
 ```bash
-python -m pytest tests/test_step5_citations.py -q
+python -m pytest tests/test_rag_citations.py -q
 ```
 
 ### Step 6 — 근거 기반 답변 반환하기
@@ -280,7 +280,7 @@ python -m pytest tests/test_step5_citations.py -q
 - 역할: 검색 결과가 없으면 모델을 호출하지 않고, 있으면 Upstage 답변과 Citation을 반환
 
 ```bash
-python -m pytest tests/test_step6_answer.py -q
+python -m pytest tests/test_rag_answer.py -q
 ```
 
 ## 챗봇 실행
@@ -305,12 +305,12 @@ python manage.py runserver 127.0.0.1:8000
 
 ```bash
 python -m pytest \
-  tests/test_step1_messages.py \
-  tests/test_step2_conversation.py \
-  tests/test_step3_context.py \
-  tests/test_step4_prompt.py \
-  tests/test_step5_citations.py \
-  tests/test_step6_answer.py -q
+  tests/test_messages_view.py \
+  tests/test_code_question.py \
+  tests/test_rag_context.py \
+  tests/test_rag_prompt.py \
+  tests/test_rag_citations.py \
+  tests/test_rag_answer.py -q
 ruff check .
 python manage.py check
 ```
