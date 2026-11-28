@@ -127,6 +127,7 @@ Chat 모델과 Embedding 모델을 호출할 때 사용하는 인증 값입니�
 ```bash
 git clone https://github.com/inoaole/pirogramming-portfolio-rag-workshop.git
 cd pirogramming-portfolio-rag-workshop
+git checkout main    # 실습 시작 코드 (기본 브랜치 solution은 완성본)
 ```
 
 ### macOS/Linux
