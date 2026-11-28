@@ -74,13 +74,14 @@ def test_public_legacy_key_cannot_forge_a_pending_repository_confirmation():
     assert "pending_repository" not in client.session
 
 
-def test_tailnet_dns_host_is_allowed_but_arbitrary_host_is_rejected(client):
-    assert client.get("/", HTTP_HOST="student-laptop.example-tailnet.ts.net").status_code == 200
+def test_only_local_hosts_are_allowed(client):
+    assert client.get("/", HTTP_HOST="localhost").status_code == 200
+    assert client.get("/", HTTP_HOST="student-laptop.example-tailnet.ts.net").status_code == 400
     assert client.get("/", HTTP_HOST="attacker.example.com").status_code == 400
 
 
-def test_tailscale_https_proxy_header_is_configured(settings):
-    assert settings.SECURE_PROXY_SSL_HEADER == ("HTTP_X_FORWARDED_PROTO", "https")
+def test_forwarded_proto_header_is_not_trusted(settings):
+    assert settings.SECURE_PROXY_SSL_HEADER is None
 
 
 def test_fresh_project_creates_sqlite_parent_before_connecting(tmp_path):

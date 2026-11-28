@@ -84,8 +84,7 @@ pirogramming-portfolio-rag-workshop/
 ├── portfolio/
 │   ├── management/commands/
 │   │   ├── ask_llm.py                   RAG 없는 LLM 호출 비교
-│   │   ├── workshop_check.py            API Key와 실행 환경 점검
-│   │   └── mobile_serve.py              선택 기능: Tailscale 연결
+│   │   └── workshop_check.py            API Key와 실행 환경 점검
 │   ├── services/
 │   │   ├── conversation.py              대화 상태와 검색 연결
 │   │   ├── rag.py                       Context, Prompt, Citation, 답변
