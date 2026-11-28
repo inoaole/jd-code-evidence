@@ -12,8 +12,7 @@ DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
 _secret_environment = {**dotenv_values(BASE_DIR / ".env"), **os.environ}
 SECRET_KEY = load_or_create_secret_key(BASE_DIR, _secret_environment)
 DEBUG = True
-ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver", ".ts.net"]
-SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver"]
 
 INSTALLED_APPS = [
     "django.contrib.staticfiles",
