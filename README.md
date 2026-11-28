@@ -21,7 +21,7 @@ Paste a GitHub repository and a job description: each requirement is marked stro
 - a score from 0 to 100: required counts twice as much as preferred, and strong, partial and none count 1, 0.5 and 0;
 - strengths, gaps, exactly 3 portfolio actions and 3 likely interview questions.
 
-Requirements that code cannot show, such as years of experience, team size, leadership or communication, are set to `none` whatever the model says.
+Requirements that code cannot show, such as years of experience, team size, leadership or communication, are set to `none` when they match a fixed list of patterns; others rely on the prompt.
 
 **Code Q&A.** The same index answers questions about the code. Every citation is pinned to a commit and line range, and when nothing relevant is retrieved the app refuses without calling the LLM (the question is still embedded): the out-of-scope question `결제가 실패하면 환불은 어떻게 처리해?` (How are refunds handled when a payment fails?) returned `공개 GitHub 포트폴리오에서 답변할 근거를 찾지 못했습니다.` ("I could not find evidence in the public GitHub portfolio to answer.") with 0 sources.
 
